@@ -26,7 +26,7 @@ namespace SmartHomeController
             return File.Exists(filepath);
         }
 
-        public void Load()
+        public List<SmartDevice> Load()
         {
             List<SmartDevice> devices = new List<SmartDevice>();
             string[] lines = File.ReadAllLines(filepath);
@@ -35,6 +35,7 @@ namespace SmartHomeController
             {
                 devices.Add(FromCSV(line));
             }
+            return devices;
         }
 
         private SmartDevice FromCSV(string line)
@@ -57,7 +58,7 @@ namespace SmartHomeController
                     int volume = int.Parse(parts[4]);
                     bool playing = bool.Parse(parts[5]);
                     return new SmartSpeaker(volume, playing, id, name, on);
-                case "SecurityCamera":
+                case "Camera":
                     string resolution = parts[4];
                     bool recordingStatus = bool.Parse(parts[5]);
                     return new SmartSecurityCamera(id, name, on, resolution, recordingStatus);
