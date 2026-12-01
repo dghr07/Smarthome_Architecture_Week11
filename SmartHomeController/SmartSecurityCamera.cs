@@ -69,6 +69,11 @@ namespace SmartHomeController
             Console.WriteLine($"Resolution: {Resolution}, {GetRecordingStatus()}");
         }
 
+        public override string ToCsv()
+        {
+            return $"{base.ToCsv()},{Resolution},{RecordingStatus}";
+        }
+
     }
 
 }
